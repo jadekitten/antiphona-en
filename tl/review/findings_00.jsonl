@@ -1,0 +1,5 @@
+{"id": 29, "en_old": "Hurry and find Toro, myah.", "en_new": "Gotta go look for Toro, myah.", "type": "accuracy", "severity": "medium", "note": "探してくる = Kuro resolving to go look himself, not an order to the player"}
+{"id": 449, "en_old": "Though you've got time to rot, nya.", "en_new": "Though you've got time to burn, nya.", "type": "localization", "severity": "low", "note": "\"time to rot\" is a calque of くさるほど; idiom is \"time to burn/kill\""}
+{"id": 470, "en_old": "Listen? Don't you ever trample them again, got it?", "en_new": "Listen. Don't you ever trample them again, got it?", "type": "localization", "severity": "low", "note": "\"Listen?\" is unidiomatic"}
+{"id": 511, "en_old": "It's a little thank-you for Kuro, for making him worry, nya.", "en_new": "A little something for Kuro, since I made him worry, nya.", "type": "localization", "severity": "low", "note": "Original reads as \"thank-you for making him worry\"; it's an apology gift"}
+{"id": 599, "en_old": "For what?", "en_new": "About what?", "type": "localization", "severity": "low", "note": "\"For what?\" doesn't answer \"Are you sure?\""}

@@ -1,0 +1,2 @@
+{"id": 4699, "en_old": "My name is Hen...", "en_new": "My name is An...", "type": "name", "severity": "medium", "note": "JP アン… is the start of アンデルセン (Andersen)"}
+{"id": 4700, "en_old": "...derson. ...Yes! Henderson Skyflyer!!", "en_new": "...dersen. ...Yes! Andersen Skyflyer!!", "type": "name", "severity": "medium", "note": "アンデルセン = Andersen, not Henderson (see 1312)"}

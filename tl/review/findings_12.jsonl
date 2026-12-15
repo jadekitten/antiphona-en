@@ -1,0 +1,11 @@
+{"id": 7348, "en_old": "Fishy Shard", "en_new": "Smoky Shard", "type": "consistency", "severity": "low", "note": "Drop of the きな臭い monster; \"fishy\" mistranslates きな臭い (smell of burning/gunpowder), see 6685"}
+{"id": 7498, "en_old": "Cembalo Shellfish", "en_new": "Cembalo Shell", "type": "consistency", "severity": "low", "note": "All 7 dialogue/quest lines (3186–3189, 3294, 3331, 3650) call it \"Cembalo Shell\""}
+{"id": 7503, "en_old": "Copper Pressure Rice Cooker Doll Takumi", "en_new": "Copper Rice Cooker Doll Takumi", "type": "consistency", "severity": "low", "note": "Quest lines 3310/3347/3677 use \"Copper Rice Cooker Doll Takumi\"; align the menu name"}
+{"id": 7504, "en_old": "Automatic Washing Doll Drumbeat", "en_new": "Auto Laundry Doll Drumbeat", "type": "consistency", "severity": "low", "note": "Quest lines 3309/3346/3675 use \"Auto Laundry Doll Drumbeat\"; align the menu name"}
+{"id": 7507, "en_old": "Household Ledger", "en_new": "Budget Book", "type": "consistency", "severity": "medium", "note": "家計簿帳 is \"Budget Book\" in all quest lines (3323, 3360, 3694) and the shop line 5361"}
+{"id": 7509, "en_old": "Enchanting Headband", "en_new": "Charming Headband", "type": "consistency", "severity": "low", "note": "魅惑のカチューシャ is \"Charming Headband\" in quest lines 3327/3364/3699"}
+{"id": 7510, "en_old": "Comedy Paper Fan", "en_new": "Smackdown Fan", "type": "consistency", "severity": "medium", "note": "ツッコミハリセン is \"Smackdown Fan\" in quest lines 3328/3365/3701"}
+{"id": 7529, "en_old": "Linzabell Pure Ice Crystal", "en_new": "Linzabel Pure Ice Crystal", "type": "name", "severity": "low", "note": "Spelling: Linzabel (glossary); also matches corrected quest lines"}
+{"id": 7530, "en_old": "Extra-Large River Fish Bento", "en_new": "River Fish Mega Bento", "type": "consistency", "severity": "low", "note": "Quest lines 3299/3336/3656 use \"River Fish Mega Bento\""}
+{"id": 7532, "en_old": "Fan Club Membership Card", "en_new": "Fan Club Card", "type": "consistency", "severity": "low", "note": "Quest lines 3295/3332/3652 use \"Fan Club Card\""}
+{"id": 7533, "en_old": "Bogus Memo", "en_new": "Shady Memo", "type": "consistency", "severity": "medium", "note": "インチキめも is \"Shady Memo\" in all 4 dialogue lines (3314, 3351, 3627, 3682)"}

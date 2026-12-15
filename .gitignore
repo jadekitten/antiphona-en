@@ -1,0 +1,17 @@
+# game data / build output (never committed)
+raw/
+dec/
+dec2/
+iso/
+img/
+build/
+release/
+*.iso
+*.bin
+*.obj
+__pycache__/
+
+# extracted Japanese script dumps / debug output (game data)
+script_jp.*
+dec_err.txt
+tl/chunks/

@@ -1,0 +1,266 @@
+[
+ {
+  "off": 2333300,
+  "len": 60,
+  "jp_key": "#81854a5c04927884",
+  "en": "Songstress of Antiphona ~The Angel's Score Op.A~"
+ },
+ {
+  "off": 2333364,
+  "len": 18,
+  "jp_key": "#30e65bb1df1b3d6c",
+  "en": "Game Data"
+ },
+ {
+  "off": 2333388,
+  "len": 27,
+  "jp_key": "#24dca9c2da51461a",
+  "en": "Install Data"
+ },
+ {
+  "off": 2333572,
+  "len": 21,
+  "jp_key": "#08cfa890682b7422",
+  "en": "New Data"
+ },
+ {
+  "off": 2333596,
+  "len": 51,
+  "jp_key": "#627a8a4be754c27c",
+  "en": "Create new save data. Is that OK?"
+ },
+ {
+  "off": 2333648,
+  "len": 57,
+  "jp_key": "#be64fb93efe08ce4",
+  "en": "Overwrite this save data. Is that OK?"
+ },
+ {
+  "off": 2333708,
+  "len": 105,
+  "jp_key": "#f34af11d7f556277",
+  "en": "Not enough free space. Saving needs %s or more of additional free space."
+ },
+ {
+  "off": 2333816,
+  "len": 33,
+  "jp_key": "#329b32ed6b4a8611",
+  "en": "Save complete."
+ },
+ {
+  "off": 2333852,
+  "len": 33,
+  "jp_key": "#16fe2cf30935a634",
+  "en": "The operation was canceled."
+ },
+ {
+  "off": 2333888,
+  "len": 55,
+  "jp_key": "#bd7ea22659104ba9",
+  "en": "Mvt. 1 The Doll in Search of a Heart and the First Bell"
+ },
+ {
+  "off": 2333944,
+  "len": 55,
+  "jp_key": "#4ed81a08044adff2",
+  "en": "Mvt. 2 A Brave Departure and a Fateful Reunion"
+ },
+ {
+  "off": 2334000,
+  "len": 55,
+  "jp_key": "#f5fbef75a4c3ea3f",
+  "en": "Mvt. 3 A Witch's Romance Isn't Built in a Century"
+ },
+ {
+  "off": 2334056,
+  "len": 55,
+  "jp_key": "#6e388bd498f7cc99",
+  "en": "Mvt. 4 Let's Meet in a Dream of Hope and Reunion"
+ },
+ {
+  "off": 2334112,
+  "len": 55,
+  "jp_key": "#51ecf99cd27ada91",
+  "en": "Mvt. 5 An Angel's Love Letter and Two Hearts"
+ },
+ {
+  "off": 2334168,
+  "len": 55,
+  "jp_key": "#1da7d6791d1f953e",
+  "en": "Mvt. 6 Love's Snow Falls on a Silent, Beautiful Land"
+ },
+ {
+  "off": 2334224,
+  "len": 55,
+  "jp_key": "#dd3898db6112d5a0",
+  "en": "Mvt. 7 As the Storm Gathers, the Angel Returns Home"
+ },
+ {
+  "off": 2334280,
+  "len": 54,
+  "jp_key": "#5fd6a257b7fa3480",
+  "en": "Finale The Song Angel Takes Wing into a Sky of Staves"
+ },
+ {
+  "off": 2334336,
+  "len": 30,
+  "jp_key": "#2e8138ca0f63c7f9",
+  "en": "Sunlit Forest Tamtam"
+ },
+ {
+  "off": 2334368,
+  "len": 27,
+  "jp_key": "#ac23680bd86cf265",
+  "en": "Andante Countryside"
+ },
+ {
+  "off": 2334396,
+  "len": 15,
+  "jp_key": "#17dbbfe730ef6b73",
+  "en": "Conga Highlands"
+ },
+ {
+  "off": 2334412,
+  "len": 21,
+  "jp_key": "#54f07af374ef62ce",
+  "en": "Mt. Saun Gau"
+ },
+ {
+  "off": 2334436,
+  "len": 24,
+  "jp_key": "#9f95546e911baa99",
+  "en": "Timbales Coast"
+ },
+ {
+  "off": 2334464,
+  "len": 21,
+  "jp_key": "#4663a33819a17e07",
+  "en": "Mirliton Ruins"
+ },
+ {
+  "off": 2334488,
+  "len": 21,
+  "jp_key": "#cbc5cc646cf919c9",
+  "en": "Linzabel Snowfield"
+ },
+ {
+  "off": 2334512,
+  "len": 18,
+  "jp_key": "#ca075f68916f064a",
+  "en": "Castle Gravis"
+ },
+ {
+  "off": 2334532,
+  "len": 24,
+  "jp_key": "#c97df5cb4eac5164",
+  "en": "Tel-Min Clock Tower"
+ },
+ {
+  "off": 2334560,
+  "len": 21,
+  "jp_key": "#f8f2da445dc66200",
+  "en": "Humming Hill"
+ },
+ {
+  "off": 2334584,
+  "len": 27,
+  "jp_key": "#fa86cbe592035552",
+  "en": "Baroque Fields"
+ },
+ {
+  "off": 2334612,
+  "len": 15,
+  "jp_key": "#b8040e74e7d7f15b",
+  "en": "Cembalo"
+ },
+ {
+  "off": 2334628,
+  "len": 27,
+  "jp_key": "#384d7384f1307ae3",
+  "en": "Royal Capital Stradiva"
+ },
+ {
+  "off": 2334656,
+  "len": 24,
+  "jp_key": "#1fb942c162112166",
+  "en": "Klavier Palace"
+ },
+ {
+  "off": 2334684,
+  "len": 18,
+  "jp_key": "#432b801d90bf2d81",
+  "en": "Fermata"
+ },
+ {
+  "off": 2334704,
+  "len": 30,
+  "jp_key": "#e7de0af8e3f20ffd",
+  "en": "Purinland Grand Cathedral"
+ },
+ {
+  "off": 2334736,
+  "len": 24,
+  "jp_key": "#3a005a3c58781c71",
+  "en": "Madrigal Airship Dock"
+ },
+ {
+  "off": 2334764,
+  "len": 27,
+  "jp_key": "#422aec231a81a980",
+  "en": "Coastal Town Pandeiro"
+ },
+ {
+  "off": 2334792,
+  "len": 24,
+  "jp_key": "#5731174395523ff9",
+  "en": "Samaland Grand Cathedral"
+ },
+ {
+  "off": 2334820,
+  "len": 24,
+  "jp_key": "#7b4453210e196dfb",
+  "en": "Legato Bridge"
+ },
+ {
+  "off": 2334848,
+  "len": 21,
+  "jp_key": "#7ec42b37b5128999",
+  "en": "Town of Angklung"
+ },
+ {
+  "off": 2334872,
+  "len": 27,
+  "jp_key": "#5925803a5a78738e",
+  "en": "Tamunland Grand Cathedral"
+ },
+ {
+  "off": 2334900,
+  "len": 30,
+  "jp_key": "#1687c6129703a212",
+  "en": "Wintaland Grand Cathedral"
+ },
+ {
+  "off": 2334932,
+  "len": 21,
+  "jp_key": "#b73f5ba22dbf904e",
+  "en": "Riverboat Handel"
+ },
+ {
+  "off": 2334956,
+  "len": 24,
+  "jp_key": "#e9de87d9b63c0aef",
+  "en": "Dark Forest Fagott"
+ },
+ {
+  "off": 2335235,
+  "len": 30,
+  "jp_key": "#0ceebdf0c4e77db1",
+  "en": "Play Time %02d:%02d:%02d"
+ },
+ {
+  "off": 2333416,
+  "len": 153,
+  "jp_key": "#798937d5f62e75c2",
+  "en": "Songstress of Antiphona ~The Angel's Score Op.A~\nInstall data.\nContains map data and more.\n"
+ }
+]

@@ -1,0 +1,54 @@
+# Songstress of Antiphona ~The Angel's Score Op.A~ — English translation (v1.2)
+
+Fan translation of **Antiphona no Seikahime ~Tenshi no Gakufu Op.A~** (アンティフォナの聖歌姫 ～天使の楽譜 Op.A～),
+Nippon Ichi Software / O-TWO, PSP, 2009 (ULJS00229, disc version 1.01).
+
+## What's translated
+- All script text: story, NPCs, menus, items, skills, help and system messages, the Observation Notes, song titles.
+  Faithful first, then localized. Character voices and verbal tics are kept, and Marl Kingdom series names follow
+  the official NIS America / Atlus Rhapsody localization (Marjoly, Myao, Nyanko, Kururu, Crea, Inotium...).
+- Image text: the title logo, title menu, opening storybook prologue, Game Over, install screens, the chapter
+  title cards, world-map place names and prompts (Zoom In / Hide), and the menu and battle UI labels.
+- In-game song lyrics (caption sheets) for every musical number.
+- The two musical movies: the burned-in Japanese lyrics are replaced with English subtitles.
+- The staff-roll movies: the scrolling credits are redrawn in English (roles, cast with official character
+  names, romanized staff names, song titles, companies).
+- EBOOT strings: chapter and place names shown on the save/load screen.
+- System files: icon (ICON0), animated icon (ICON1), and the game title shown in PPSSPP / the XMB.
+- A version number in the lower right of the title screen and in the title (`English v1.2`).
+
+### Changes in v1.2
+- Chapter cards, map place names, map prompts, UI labels and save-screen names are now in English.
+- Whole-script pass so dialogue reads like natural spoken English (meaning unchanged).
+
+Staff names are romanized from kanji; a few readings could not be confirmed and may be off.
+
+## Applying the patch
+Download `Antiphona_EN_v1.2.xdelta` from the Releases page. You need this exact original dump:
+
+| | |
+|---|---|
+| File | `Antiphona no Seikahime - Tenshi no Score Op.A (Japan) (v1.01).iso` |
+| Size | 767,885,312 bytes |
+| MD5 | `e05d81929037158ae5dc291d37a4cece` |
+
+Then apply it with any xdelta (VCDIFF) patcher, e.g. Delta Patcher, or:
+
+    xdelta3 -d -s "original.iso" Antiphona_EN_v1.2.xdelta Antiphona_EN.iso
+
+or with the bundled pure-Python applier (no dependencies):
+
+    python tools/mkpatch.py apply "original.iso" Antiphona_EN_v1.2.xdelta Antiphona_EN.iso
+
+Result: 789,370,880 bytes, MD5 `1e74fe4a774549a351093ed1e3118aa1`.
+
+Tested in PPSSPP 1.19.2. Real hardware has not been tested.
+
+## Building from source
+See `NOTES.md` for the formats and the full pipeline. In short: extract the ISO to `iso/`, unpack `VOL1.DAT` with
+`tools/odi_extract.py` into `raw/`, decompress to `dec/`, then run `sh build_all.sh` (`sh build_all.sh video`
+re-renders the musical movies). Translations live in `tl/` (`tm_*.json` = Japanese → English; later files override
+earlier ones: `tm_zfit.json` = lines shortened to fit, `tm_zreview.json` = review fixes). The version number is in
+`tools/version.py`. `tools/mkpatch.py make` creates the patch.
+
+This repository contains no game data; you need your own copy of the game.
