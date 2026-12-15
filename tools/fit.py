@@ -1,9 +1,9 @@
-"""Shorten overflowing lines.  fit.py N  -> print next N;  fit.py save FILE -> check + store in tl/tm_zfit.json"""
+"""Shorten overflowing lines.  fit.py N  -> print next N;  fit.py save FILE -> check + store in tl/tm_zzfit.json"""
 import sys,os,json
 sys.path.insert(0,os.path.dirname(__file__)); sys.stdout.reconfigure(encoding='utf-8')
 import insert
 from jkey import jkey
-ROOT='H:/work/antiphona_tl'; Z=ROOT+'/tl/tm_zfit.json'; B=ROOT+'/build/fit_batch.json'
+ROOT='H:/work/antiphona_tl'; Z=ROOT+'/tl/tm_zzfit.json'; B=ROOT+'/build/fit_batch.json'  # tm_zzfit sorts last: overrides tm_znat/tm_zreview
 z=json.load(open(Z,encoding='utf-8')) if os.path.exists(Z) else {}
 O=json.load(open(ROOT+'/build/overflow.json',encoding='utf-8'))
 items={}

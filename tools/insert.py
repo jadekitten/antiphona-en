@@ -74,7 +74,11 @@ def process_group(rel,P,gi,fi,si,ids,tm,report):
     g=P.entry(gi); F=fontdatf.parse(P.entry(fi)); T=fontstlb.parse(P.entry(si))
     lin,pal_a,im=gim_get(g)
     ws=sorted(jp_line_width(e,F) for e in T['strs']); p95=ws[int(len(ws)*.95)] if ws else 200
-    maxlines=max(1+sum(1 for lo,hi in e if (lo,hi)==(1,2)) for e in T['strs'])
+    def nlines(e):   # line breaks, ignoring trailing ones (they don't add a visible line)
+        e=list(e)
+        while e and tuple(e[-1]) in ((1,2),(1,0)): e.pop()
+        return 1+sum(1 for lo,hi in e if (lo,hi)==(1,2))
+    maxlines=max(nlines(e) for e in T['strs'])
     best=np.array([int(np.argmin(np.abs(pal_a-a))) for a in range(256)],np.uint8)
     old_alpha=pal_a[lin].astype(np.uint8)
     newg=[]; key2idx={}
@@ -96,7 +100,7 @@ def process_group(rel,P,gi,fi,si,ids,tm,report):
                 else: ne.append((lo,hi))
             new_strs.append(ne); continue
         ntl+=1
-        jl=1+jp.count('\n'); own=jp_line_width(ent,F)
+        jl=1+jp.rstrip('\n').count('\n'); own=jp_line_width(ent,F)
         maxw=max(own,290) if 240<=p95<=280 else max(own,p95,120)
         lines=wrap(en,maxw)
         lim=(jl if jl==1 and own<p95/2 else max(jl,maxlines))

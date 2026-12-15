@@ -4,6 +4,7 @@
 # Videos are slow; they are rebuilt only with  sh build_all.sh video
 set -e
 cd /h/work/antiphona_tl
+[ -f script_jp.json ] || python -I tools/dump_script.py   # Japanese script from your dump (not in the repo)
 python -I tools/insert.py > build/insert_log.txt
 python -I tools/prologue.py
 python -I tools/lyrics.py | tail -1
