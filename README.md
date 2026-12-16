@@ -46,6 +46,19 @@ or with the bundled pure-Python applier (no dependencies):
 
 Result: 789,370,880 bytes, MD5 `360b8036696d870f6e4414ca67e6d3c0`.
 
+### Compressed images (CSO / ZSO)
+xdelta patchers need the plain ISO, but the bundled applier also reads a compressed original (`.cso` or `.zso`,
+as made by maxcso, UMDGen, CisoPlus and similar) and can write the result as CSO:
+
+    python tools/mkpatch.py apply "original.cso" Antiphona_EN_v1.3.xdelta Antiphona_EN.iso
+    python tools/mkpatch.py apply "original.cso" Antiphona_EN_v1.3.xdelta Antiphona_EN.cso
+    python tools/mkpatch.py apply "original.iso" Antiphona_EN_v1.3.xdelta Antiphona_EN.cso
+
+The compressed original must hold the same dump as above (the MD5 is of the uncompressed ISO). Output ending in
+`.cso` is a standard CSO v1 file that PPSSPP and PSP custom firmware load. `tools/cso.py` converts on its own:
+`python tools/cso.py decompress IN.cso OUT.iso` / `python tools/cso.py compress IN.iso OUT.cso`.
+Both tools need only Python 3 (no extra packages); `mkpatch.py` and `cso.py` must sit in the same folder.
+
 Tested in PPSSPP 1.19.2. Real hardware has not been tested.
 
 ## Building from source

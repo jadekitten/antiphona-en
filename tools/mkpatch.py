@@ -1,9 +1,13 @@
 """Create / apply a standard VCDIFF (RFC 3284) patch, compatible with xdelta3 and Delta Patcher.
   mkpatch.py make  ORIGINAL.iso PATCHED.iso OUT.xdelta
   mkpatch.py apply ORIGINAL.iso PATCH.xdelta OUT.iso
+ORIGINAL may also be a compressed image (.cso or .zso). If OUT ends in .cso, the result is written as CSO
+(see cso.py); otherwise as a plain ISO.
 No secondary compression, default code table. Each target window is matched against the source
 bytes at the same position (COPY), runs of one byte value (RUN) and literal data (ADD)."""
 import sys,os,hashlib
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import cso
 WIN=1<<23          # 8 MiB target windows
 G=64               # match granularity
 def varint(n):
@@ -50,7 +54,13 @@ def make(srcp,dstp,outp):
         o.write(encode_window(t,src)); pos+=len(t)
     o.close(); print('patch',outp,os.path.getsize(outp),'bytes')
 def apply(srcp,patchp,outp):
-    s=open(srcp,'rb'); p=open(patchp,'rb').read(); o=open(outp,'wb')
+    if outp.lower().endswith('.cso'):
+        tmp=outp+'.tmp.iso'
+        try: apply(srcp,patchp,tmp); cso.compress(tmp,outp)
+        finally:
+            if os.path.exists(tmp): os.remove(tmp)
+        return
+    s=cso.open_image(srcp); p=open(patchp,'rb').read(); o=open(outp,'wb')
     assert p[:4]==b'\xd6\xc3\xc4\x00' and p[4]==0,'unsupported header'
     q=5
     while q<len(p):
