@@ -18,7 +18,7 @@ Nippon Ichi Software / O-TWO, PSP, 2009 (ULJS00229, disc version 1.01).
 - A version number in the lower right of the title screen and in the title (`English v1.4`).
 
 ### Changes in v1.4
-Fixes from player feedback on RetroGameTalk:
+Fixes from player feedback on RetroGameTalk (thanks, HippyJ3):
 - Every line now fits its box: item and skill descriptions in the help bar, equipment and item names,
   the Words list, character profiles, quest board requests and Royal Capital NPC dialogue (190 lines shortened).
   Long item names were shortened everywhere they appear (e.g. "Limited Father Doll", "Kingdom of Antiphona").
@@ -71,6 +71,9 @@ The compressed original must hold the same dump as above (the MD5 is of the unco
 Both tools need only Python 3 (no extra packages); `mkpatch.py` and `cso.py` must sit in the same folder.
 
 Tested in PPSSPP 1.19.2. Real hardware has not been tested.
+
+## Special thanks
+- **HippyJ3** for playtesting and the detailed, screenshot-annotated bug reports behind v1.4.
 
 ## Building from source
 See `NOTES.md` for the formats and the full pipeline. In short: extract the ISO to `iso/`, unpack `VOL1.DAT` with
