@@ -20,7 +20,8 @@ async def main(a):
             if 'uri' in r: open(a[1],'wb').write(base64.b64decode(r['uri'].split(',',1)[1])); print('ok')
         elif c=='press':
             for i in range(int(a[2]) if len(a)>2 else 1):
-                await call(ws,'input.buttons.press',button=a[1],duration=int(__import__('os').environ.get('DUR','4'))); await asyncio.sleep(0.25)
+                d=int(__import__('os').environ.get('DUR','4'))   # PPSSPP 2.0 may not answer a press: send and don't wait
+                await ws.send(json.dumps(dict(event='input.buttons.press',button=a[1],duration=d))); await asyncio.sleep(d/60+0.3)
             print('pressed')
         elif c=='read':
             r=await call(ws,'memory.read',address=int(a[1],16),size=int(a[2],16),replacements=False)

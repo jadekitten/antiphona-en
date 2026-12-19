@@ -1,2 +1,2 @@
-VERSION='1.3'
+VERSION='1.4'
 TITLE_EN="Songstress of Antiphona ~The Angel's Score Op.A~"

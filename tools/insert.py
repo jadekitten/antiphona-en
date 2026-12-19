@@ -53,6 +53,13 @@ class Metrics:
     def width(s,txt): return sum(sum(s.g(ch)[1:]) for ch in TOK.sub('00',txt))
 M=Metrics()
 OVER=[]
+BAR_GROUPS=(9,12,18,21,24)   # system.p groups whose descriptions also show in the one-line help bar
+BAR_W=400      # visible width of the help bar
+NAME_JP=170    # a one-line JP string this narrow in groups 9/12 is a name (list column), not a description
+NAME_W=150     # widest name that fits the equipment slot panel
+WORDS_W=165    # Words list column (Note.p #2 titles)
+PROFILE_W=220  # character profile fields (Note.p #5 one-liners)
+DIALOG_W=290   # usable width of the 2-line dialogue box, in font units
 def wrap(text,maxw):
     out=[]
     for para in text.split('\n'):
@@ -64,6 +71,11 @@ def wrap(text,maxw):
         out.append(line)
     return out
 # ---------- per font group ----------
+def jp_joined_width(ent,F):
+    w=0
+    for lo,hi in ent:
+        if lo==0 and hi<len(F['glyphs']): a,b,c=F['glyphs'][hi][:3]; w+=a+b+c
+    return w
 def jp_line_width(ent,F):
     best=cur=0
     for lo,hi in ent:
@@ -79,6 +91,7 @@ def process_group(rel,P,gi,fi,si,ids,tm,report):
         while e and tuple(e[-1]) in ((1,2),(1,0)): e.pop()
         return 1+sum(1 for lo,hi in e if (lo,hi)==(1,2))
     maxlines=max(nlines(e) for e in T['strs'])
+    w3=max([jp_line_width(e,F) for e in T['strs'] if nlines(e)>=3] or [0])   # widest 3+-line string (quest board)
     best=np.array([int(np.argmin(np.abs(pal_a-a))) for a in range(256)],np.uint8)
     old_alpha=pal_a[lin].astype(np.uint8)
     newg=[]; key2idx={}
@@ -101,13 +114,33 @@ def process_group(rel,P,gi,fi,si,ids,tm,report):
             new_strs.append(ne); continue
         ntl+=1
         jl=1+jp.rstrip('\n').count('\n'); own=jp_line_width(ent,F)
-        maxw=max(own,290) if 240<=p95<=280 else max(own,p95,120)
+        if rel.startswith(('MAP/','d_/')):
+            # Map/event text: the group mixes dialogue with wider UI text (quest board, notices), so size each
+            # line by its own Japanese: lines that fit the dialogue box get its width (290) and 2 lines; wider
+            # or 3+-line strings keep the Japanese width and line count; short one-liners (choices) stay 1 line.
+            if jl>=3: maxw=max(own,w3); lim=jl                            # quest board etc.
+            elif jl==1 and own>400: maxw=own; lim=1                       # wide one-line UI (quest details, books)
+            else: maxw=max(DIALOG_W,min(own,380)); lim=1 if (jl==1 and own<80) else 2   # dialogue box; tiny = choice
+        else:
+            maxw=max(own,290) if 240<=p95<=280 else max(own,p95,120)
+            lim=(jl if jl==1 and own<p95/2 else max(jl,maxlines))
+        joined=None
+        if rel=='system.p' and si in BAR_GROUPS:
+            # Menu help bar: one line about BAR_W wide that shows a multi-line string with its lines joined.
+            sidx=int(sid.rsplit('#',1)[1])
+            isname=(sidx<439) if si==12 else (own<=NAME_JP and '。' not in jp)   # group 12: names 0..438, descriptions after
+            if jl==1 and isname and si in (9,12): maxw=max(own,NAME_W); lim=1      # item/card names (list columns)
+            elif jl==1: maxw=max(own,BAR_W); lim=1
+            else: lim=jl; joined=max(BAR_W,jp_joined_width(ent,F))
+        elif rel=='Note.p' and si==2 and jl==1: maxw=max(own,WORDS_W); lim=1         # Words list titles
+        elif rel=='Note.p' and si==5 and jl==1: maxw=max(own,PROFILE_W); lim=1       # character profile fields
         lines=wrap(en,maxw)
-        lim=(jl if jl==1 and own<p95/2 else max(jl,maxlines))
-        if len(lines)>lim:
-            report.append(f'TOO MANY LINES {sid}: {len(lines)}>{lim} :: {en}')
-            OVER.append(dict(id=sid,jp=jp,en=en,maxw=maxw,lim=lim))
+        tot=sum(M.width(l) for l in lines)+M.width(' ')*(len(lines)-1)
+        if len(lines)>lim or (joined and tot>joined) or (lim==1 and M.width(lines[0])>maxw):
+            report.append(f'TOO LONG {sid}: {len(lines)}>{lim} lines or {tot}>{joined} joined :: {en}')
+            OVER.append(dict(id=sid,jp=jp,en=en,maxw=maxw,lim=lim,joined=joined))
         ne=[]
+        if rel=='system.p' and len(lines)>1: lines=[l+' ' for l in lines[:-1]]+lines[-1:]
         for li,line in enumerate(lines):
             if li: ne.append((1,2))
             pos=0

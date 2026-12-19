@@ -1,4 +1,4 @@
-# Songstress of Antiphona ~The Angel's Score Op.A~ — English translation (v1.3)
+# Songstress of Antiphona ~The Angel's Score Op.A~ — English translation (v1.4)
 
 Fan translation of **Antiphona no Seikahime ~Tenshi no Gakufu Op.A~** (アンティフォナの聖歌姫 ～天使の楽譜 Op.A～),
 Nippon Ichi Software / O-TWO, PSP, 2009 (ULJS00229, disc version 1.01).
@@ -15,7 +15,18 @@ Nippon Ichi Software / O-TWO, PSP, 2009 (ULJS00229, disc version 1.01).
   names, romanized staff names, song titles, companies).
 - EBOOT strings: chapter and place names shown on the save/load screen.
 - System files: icon (ICON0), animated icon (ICON1), and the game title shown in PPSSPP / the XMB.
-- A version number in the lower right of the title screen and in the title (`English v1.3`).
+- A version number in the lower right of the title screen and in the title (`English v1.4`).
+
+### Changes in v1.4
+Fixes from player feedback on RetroGameTalk:
+- Every line now fits its box: item and skill descriptions in the help bar, equipment and item names,
+  the Words list, character profiles, quest board requests and Royal Capital NPC dialogue (190 lines shortened).
+  Long item names were shortened everywhere they appear (e.g. "Limited Father Doll", "Kingdom of Antiphona").
+- Fixed missing spaces where two-line descriptions are joined in the help bar ("recoverfrom", "toenemies").
+- "EXP gained!" now has a space after the number; the bottom bar and results header read "EXP Gained".
+- Profile labels (Name, Race, Home, Likes, Dislikes) are one size, left-aligned and no longer clipped;
+  "Usable By" and other menu labels are no longer cut off.
+- Fixed a Humming Hill line that didn't match its voice clip ("Big sis Miabel! Guess what, guess what!").
 
 ### Changes in v1.3
 - Fixed dialogue that ran past the bottom of the text box (18 lines; most were in Humming Hill).
@@ -28,7 +39,7 @@ Nippon Ichi Software / O-TWO, PSP, 2009 (ULJS00229, disc version 1.01).
 Staff names are romanized from kanji; a few readings could not be confirmed and may be off.
 
 ## Applying the patch
-Download `Antiphona_EN_v1.3.xdelta` from the Releases page. You need this exact original dump:
+Download `Antiphona_EN_v1.4.xdelta` from the Releases page. You need this exact original dump:
 
 | | |
 |---|---|
@@ -38,21 +49,21 @@ Download `Antiphona_EN_v1.3.xdelta` from the Releases page. You need this exact 
 
 Then apply it with any xdelta (VCDIFF) patcher, e.g. Delta Patcher, or:
 
-    xdelta3 -d -s "original.iso" Antiphona_EN_v1.3.xdelta Antiphona_EN.iso
+    xdelta3 -d -s "original.iso" Antiphona_EN_v1.4.xdelta Antiphona_EN.iso
 
 or with the bundled pure-Python applier (no dependencies):
 
-    python tools/mkpatch.py apply "original.iso" Antiphona_EN_v1.3.xdelta Antiphona_EN.iso
+    python tools/mkpatch.py apply "original.iso" Antiphona_EN_v1.4.xdelta Antiphona_EN.iso
 
-Result: 789,370,880 bytes, MD5 `360b8036696d870f6e4414ca67e6d3c0`.
+Result: 789,370,880 bytes, MD5 `a5bac8e07091f09466f644c25a44a07a`.
 
 ### Compressed images (CSO / ZSO)
 xdelta patchers need the plain ISO, but the bundled applier also reads a compressed original (`.cso` or `.zso`,
 as made by maxcso, UMDGen, CisoPlus and similar) and can write the result as CSO:
 
-    python tools/mkpatch.py apply "original.cso" Antiphona_EN_v1.3.xdelta Antiphona_EN.iso
-    python tools/mkpatch.py apply "original.cso" Antiphona_EN_v1.3.xdelta Antiphona_EN.cso
-    python tools/mkpatch.py apply "original.iso" Antiphona_EN_v1.3.xdelta Antiphona_EN.cso
+    python tools/mkpatch.py apply "original.cso" Antiphona_EN_v1.4.xdelta Antiphona_EN.iso
+    python tools/mkpatch.py apply "original.cso" Antiphona_EN_v1.4.xdelta Antiphona_EN.cso
+    python tools/mkpatch.py apply "original.iso" Antiphona_EN_v1.4.xdelta Antiphona_EN.cso
 
 The compressed original must hold the same dump as above (the MD5 is of the uncompressed ISO). Output ending in
 `.cso` is a standard CSO v1 file that PPSSPP and PSP custom firmware load. `tools/cso.py` converts on its own:

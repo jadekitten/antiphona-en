@@ -8,9 +8,13 @@ z=json.load(open(Z,encoding='utf-8')) if os.path.exists(Z) else {}
 O=json.load(open(ROOT+'/build/overflow.json',encoding='utf-8'))
 items={}
 for o in O:
-    it=items.setdefault(o['jp'],dict(jp=o['jp'],en=o['en'],maxw=o['maxw'],lim=o['lim'],ids=[]))
+    it=items.setdefault(o['jp'],dict(jp=o['jp'],en=o['en'],maxw=o['maxw'],lim=o['lim'],joined=o.get('joined'),ids=[]))
     it['maxw']=min(it['maxw'],o['maxw']); it['lim']=min(it['lim'],o['lim']); it['ids'].append(o['id'])
-def fits(t,it): return len(insert.wrap(t,it['maxw']))<=it['lim']
+def fits(t,it):
+    L=insert.wrap(t,it['maxw']); W=insert.M.width
+    if len(L)>it['lim'] or any(W(l)>it['maxw'] for l in L if ' ' not in l): return False
+    if it.get('joined') and sum(W(l) for l in L)+W(' ')*(len(L)-1)>it['joined']: return False
+    return True
 if sys.argv[1]=='save':
     batch=json.load(open(B,encoding='utf-8')); bad=[]
     for line in open(sys.argv[2],encoding='utf-8'):
@@ -26,4 +30,4 @@ else:
     batch=todo[:int(sys.argv[1])]; json.dump(batch,open(B,'w',encoding='utf-8'),ensure_ascii=False)
     print('remaining',len(todo))
     for i,it in enumerate(batch):
-        print(f"{i}\t[{it['lim']}x{it['maxw']}] {it['jp']!r}\n\t{it['en']!r}")
+        print(f"{i}\t[{it['lim']}x{it['maxw']}{'/'+str(it['joined']) if it['joined'] else ''}] {it['jp']!r}\n\t{it['en']!r}")
