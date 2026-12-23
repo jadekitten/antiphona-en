@@ -14,6 +14,7 @@ python -I tools/uilabels.py              # menu/UI word atlases (system.p #1 #2 
 python -I tools/logo.py                  # English title logo -> build/logo_en.png
 python -I tools/imgtext.py               # UI labels, logo, version stamp
 python -I tools/icon.py                  # ICON0.PNG
+python -I tools/saveicon.py              # save-data banners (Icon.p, IconC.p, IconM.p, inst.p)
 python -I tools/icon1.py | tail -1       # ICON1.PMF (animated icon)
 python -I tools/sfo.py                   # PARAM.SFO title + version
 python -I tools/eboot.py                 # EBOOT strings: save screens, chapter titles, place names

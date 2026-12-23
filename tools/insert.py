@@ -54,19 +54,24 @@ class Metrics:
 M=Metrics()
 OVER=[]
 BAR_GROUPS=(9,12,18,21,24)   # system.p groups whose descriptions also show in the one-line help bar
-BAR_W=400      # visible width of the help bar
+BAR_W=440      # visible width of the help bar
+BAR_CH=62      # the help bar shows at most 63 characters, counting the line break (measured in-game with a ruler
+               # string; it doesn't scroll). Longer text is silently cut, however narrow it is.
+ACC_W=122      # accessory / doll-song names (group 12, 271..406): the Equip and Dolls lists put a count right after
+TARGET_W=150   # Target column on the Create Melody Cards page (group 27, 10..23)
 SKILL_W=300    # skill, special and status descriptions (18, 21, 24) also sit in a ~303-wide box on the status page
 NAME_JP=170    # a one-line JP string this narrow in groups 9/12 is a name (list column), not a description
 NAME_W=150     # widest name that fits the equipment slot panel
 WORDS_W=165    # Words list column (Note.p #2 titles)
-PROFILE_W=220  # character profile fields (Note.p #5 one-liners)
+PROFILE_W=180  # character profile fields (Note.p #5, 396 and up)
 DIALOG_W=290   # usable width of the 2-line dialogue box, in font units
 def wrap(text,maxw):
     out=[]
     for para in text.split('\n'):
+        body=para.lstrip(' '); lead=para[:len(para)-len(body)]   # keep leading spaces (" EXP gained!" after a number)
         line=''
-        for w in para.split(' '):
-            cand=(line+' '+w) if line else w
+        for i,w in enumerate(body.split(' ')):
+            cand=(line+' '+w) if line else (lead+w if i==0 else w)
             if M.width(cand)<=maxw or not line: line=cand
             else: out.append(line); line=w
         out.append(line)
@@ -114,30 +119,33 @@ def process_group(rel,P,gi,fi,si,ids,tm,report):
                 else: ne.append((lo,hi))
             new_strs.append(ne); continue
         ntl+=1
-        jl=1+jp.rstrip('\n').count('\n'); own=jp_line_width(ent,F)
+        jl=1+jp.rstrip('\n').count('\n'); own=jp_line_width(ent,F); joined=None; bar=False
+        sidx=k
         if rel.startswith(('MAP/','d_/')):
             # Map/event text: the group mixes dialogue with wider UI text (quest board, notices), so size each
             # line by its own Japanese: lines that fit the dialogue box get its width (290) and 2 lines; wider
             # or 3+-line strings keep the Japanese width and line count; short one-liners (choices) stay 1 line.
             if jl>=3: maxw=max(own,w3); lim=jl                            # quest board etc.
-            elif jl==1 and own>400: maxw=own; lim=1                       # wide one-line UI (quest details, books)
+            elif jl==1 and own>440: maxw=own; lim=1; bar=True                       # wide one-line UI (quest details, books)
             else: maxw=max(DIALOG_W,min(own,380)); lim=1 if (jl==1 and own<80) else 2   # dialogue box; tiny = choice
         else:
             maxw=max(own,290) if 240<=p95<=280 else max(own,p95,120)
             lim=(jl if jl==1 and own<p95/2 else max(jl,maxlines))
-        joined=None
         if rel=='system.p' and si in BAR_GROUPS:
             # Menu help bar: one line about BAR_W wide that shows a multi-line string with its lines joined.
-            sidx=int(sid.rsplit('#',1)[1])
             isname=(sidx<439) if si==12 else (own<=NAME_JP and '。' not in jp)   # group 12: names 0..438, descriptions after
-            if jl==1 and isname and si in (9,12): maxw=max(own,NAME_W); lim=1      # item/card names (list columns)
+            if jl==1 and isname and si in (9,12): maxw=max(own,ACC_W if si==12 and 271<=sidx<=406 else NAME_W); lim=1      # item/card names (list columns)
             elif jl==1: maxw=max(own,SKILL_W if si in (18,21,24) else BAR_W); lim=1
-            else: lim=jl; joined=max(BAR_W,jp_joined_width(ent,F))
+            else: lim=jl; joined=BAR_W
+            bar=not isname
+        elif rel=='system.p' and si==27 and jl==1:
+            bar=True; lim=1; maxw=max(own,TARGET_W) if 10<=sidx<=23 else BAR_W
         elif rel=='Note.p' and si==2 and jl==1: maxw=max(own,WORDS_W); lim=1         # Words list titles
-        elif rel=='Note.p' and si==5 and jl==1: maxw=max(own,PROFILE_W); lim=1       # character profile fields
+        elif rel=='Note.p' and si==5 and jl==1 and sidx>=396: maxw=max(own,PROFILE_W); lim=1       # character profile fields
         lines=wrap(en,maxw)
         tot=sum(M.width(l) for l in lines)+M.width(' ')*(len(lines)-1)
-        if len(lines)>lim or (joined and tot>joined) or (lim==1 and M.width(lines[0])>maxw):
+        nch=sum(map(len,lines))+len(lines)-1
+        if len(lines)>lim or (bar and nch>BAR_CH) or (joined and tot>joined) or (lim==1 and M.width(lines[0])>maxw):
             report.append(f'TOO LONG {sid}: {len(lines)}>{lim} lines or {tot}>{joined} joined :: {en}')
             OVER.append(dict(id=sid,jp=jp,en=en,maxw=maxw,lim=lim,joined=joined))
         ne=[]

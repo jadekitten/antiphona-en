@@ -44,9 +44,9 @@ def style(P):
     out=np.median(rgb[lo],0)
     semi=(a>20)&(a<200); glow=np.median(rgb[semi],0) if semi.sum()>0.25*(a>20).sum() else None
     return top,bot,out,glow
-def render(W,H,text,st,force=None,align='c'):
+def render(W,H,text,st,force=None,align='c',face=NARROW):
     top,bot,out,glow=st; S=4; pad=2 if glow is not None else 1
-    d=ImageDraw.Draw(Image.new('L',(1,1))); f=ImageFont.truetype(NARROW,force*S) if force else None
+    d=ImageDraw.Draw(Image.new('L',(1,1))); f=ImageFont.truetype(face,force*S) if force else None
     def fits(fp,sz):
         bb=d.textbbox((0,0),text,font=ImageFont.truetype(fp,sz*S)); return bb[2]-bb[0]<=(W-2*pad-2)*S and bb[3]-bb[1]<=(H-2*pad)*S
     top_sz=max(H-2*pad+2,7)
@@ -70,6 +70,12 @@ def render(W,H,text,st,force=None,align='c'):
 LEFT={(1,25),(1,37),(1,43),(6,20),(6,21),(6,22)}
 # Two-piece headers on the battle results screen: pull the halves together so they read as one phrase.
 ALIGN={(2,33):'r',(2,34):'l',(2,38):'r',(2,39):'l',(2,42):'r',(2,43):'l'}
+# Character and doll names sit in equal 80-wide slots (checked in-game with an oversized label), so they are drawn at
+# one size in a slot wide enough for the longest name instead of being squeezed to the width of the Japanese.
+NAMES={(1,i) for i in (2,5,8,11,14,17,20,23,26,29,32,35)}|{(6,i) for i in (12,13,14,15,16,17)}
+NAME_BOX=72; NAME_SIZE=11
+# 'Support' tabs: same slot as the 'Attack' tab above them, for the same reason.
+SLOT={(1,7):(1,1),(1,19):(1,13)}
 def left_size(B):
     d=ImageDraw.Draw(Image.new('L',(1,1)))
     for sz in range(13,5,-1):
@@ -97,7 +103,10 @@ def main():
             # drawn into the empty atlas space around it is clipped on screen (v1.3 'Usable By', 'Dislikes').
             st=style(P)
             if (k,i)==(2,12): st=(np.array([240,110,40.]),np.array([240,110,40.]),np.array([255,255,255.]),None)
-            if (k,i) in LEFT: A[y0:y1+1,x0:x1+1]=render(x1-x0+1,y1-y0+1,text,st,force=lsize,align='l')
+            if (k,i) in NAMES: x1=x0+NAME_BOX-1; A[y0:y1+1,x0:x1+1]=render(NAME_BOX,y1-y0+1,text,st,force=NAME_SIZE,align='l',face=ARIAL)
+            elif (k,i) in SLOT:
+                s0,_,s1,_=B[str(k)][SLOT[k,i][1]]; A[y0:y1+1,x0:x1+1]=0; A[y0:y1+1,s0:s1+1]=render(s1-s0+1,y1-y0+1,text,st)
+            elif (k,i) in LEFT: A[y0:y1+1,x0:x1+1]=render(x1-x0+1,y1-y0+1,text,st,force=lsize,align='l')
             else: A[y0:y1+1,x0:x1+1]=render(x1-x0+1,y1-y0+1,text,st,align=ALIGN.get((k,i),'c'))
             n+=1
         g2=encode_into(bytes(x[G:]),im,img(pals[min(k,len(pals)-1)]),A)
