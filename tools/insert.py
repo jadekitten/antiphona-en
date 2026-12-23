@@ -55,6 +55,7 @@ M=Metrics()
 OVER=[]
 BAR_GROUPS=(9,12,18,21,24)   # system.p groups whose descriptions also show in the one-line help bar
 BAR_W=400      # visible width of the help bar
+SKILL_W=300    # skill, special and status descriptions (18, 21, 24) also sit in a ~303-wide box on the status page
 NAME_JP=170    # a one-line JP string this narrow in groups 9/12 is a name (list column), not a description
 NAME_W=150     # widest name that fits the equipment slot panel
 WORDS_W=165    # Words list column (Note.p #2 titles)
@@ -130,7 +131,7 @@ def process_group(rel,P,gi,fi,si,ids,tm,report):
             sidx=int(sid.rsplit('#',1)[1])
             isname=(sidx<439) if si==12 else (own<=NAME_JP and '。' not in jp)   # group 12: names 0..438, descriptions after
             if jl==1 and isname and si in (9,12): maxw=max(own,NAME_W); lim=1      # item/card names (list columns)
-            elif jl==1: maxw=max(own,BAR_W); lim=1
+            elif jl==1: maxw=max(own,SKILL_W if si in (18,21,24) else BAR_W); lim=1
             else: lim=jl; joined=max(BAR_W,jp_joined_width(ent,F))
         elif rel=='Note.p' and si==2 and jl==1: maxw=max(own,WORDS_W); lim=1         # Words list titles
         elif rel=='Note.p' and si==5 and jl==1: maxw=max(own,PROFILE_W); lim=1       # character profile fields

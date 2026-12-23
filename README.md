@@ -1,4 +1,4 @@
-# Songstress of Antiphona ~The Angel's Score Op.A~ — English translation (v1.4)
+# Songstress of Antiphona ~The Angel's Score Op.A~ — English translation (v1.5)
 
 Fan translation of **Antiphona no Seikahime ~Tenshi no Gakufu Op.A~** (アンティフォナの聖歌姫 ～天使の楽譜 Op.A～),
 Nippon Ichi Software / O-TWO, PSP, 2009 (ULJS00229, disc version 1.01).
@@ -15,7 +15,16 @@ Nippon Ichi Software / O-TWO, PSP, 2009 (ULJS00229, disc version 1.01).
   names, romanized staff names, song titles, companies).
 - EBOOT strings: chapter and place names shown on the save/load screen.
 - System files: icon (ICON0), animated icon (ICON1), and the game title shown in PPSSPP / the XMB.
-- A version number in the lower right of the title screen and in the title (`English v1.4`).
+- A version number in the lower right of the title screen and in the title (`English v1.5`).
+
+### Changes in v1.5
+- Skill descriptions no longer run past the edge of their box on the status page.
+- Two different items were both called "Night Sun"; the quest gem from the Forest of Darkness is now "Sun of Night".
+- Item names in pickup, trade and quest messages now match the item list (Limited Father Doll, Fan Club Card,
+  Plesiosaurus Tear, Slow Simmer, Special Doll: Ropey).
+- "Blessing (Spring)" and the other three seasons are now "Spring Blessing Mark" etc., matching the "Mark of
+  Blessing" in the story.
+- One song title was shortened to fit its list.
 
 ### Changes in v1.4
 Fixes from player feedback on RetroGameTalk (thanks, HippyJ3):
@@ -39,7 +48,7 @@ Fixes from player feedback on RetroGameTalk (thanks, HippyJ3):
 Staff names are romanized from kanji; a few readings could not be confirmed and may be off.
 
 ## Applying the patch
-Download `Antiphona_EN_v1.4.xdelta` from the Releases page. You need this exact original dump:
+Download `Antiphona_EN_v1.5.xdelta` from the Releases page. You need this exact original dump:
 
 | | |
 |---|---|
@@ -49,28 +58,28 @@ Download `Antiphona_EN_v1.4.xdelta` from the Releases page. You need this exact 
 
 Then apply it with any xdelta (VCDIFF) patcher, e.g. Delta Patcher, or:
 
-    xdelta3 -d -s "original.iso" Antiphona_EN_v1.4.xdelta Antiphona_EN.iso
+    xdelta3 -d -s "original.iso" Antiphona_EN_v1.5.xdelta Antiphona_EN.iso
 
 or with the bundled pure-Python applier (no dependencies):
 
-    python tools/mkpatch.py apply "original.iso" Antiphona_EN_v1.4.xdelta Antiphona_EN.iso
+    python tools/mkpatch.py apply "original.iso" Antiphona_EN_v1.5.xdelta Antiphona_EN.iso
 
-Result: 789,370,880 bytes, MD5 `a5bac8e07091f09466f644c25a44a07a`.
+Result: 789,370,880 bytes, MD5 `41047c3d53c8dd31484c33a60d002ea7`.
 
 ### Compressed images (CSO / ZSO)
 xdelta patchers need the plain ISO, but the bundled applier also reads a compressed original (`.cso` or `.zso`,
 as made by maxcso, UMDGen, CisoPlus and similar) and can write the result as CSO:
 
-    python tools/mkpatch.py apply "original.cso" Antiphona_EN_v1.4.xdelta Antiphona_EN.iso
-    python tools/mkpatch.py apply "original.cso" Antiphona_EN_v1.4.xdelta Antiphona_EN.cso
-    python tools/mkpatch.py apply "original.iso" Antiphona_EN_v1.4.xdelta Antiphona_EN.cso
+    python tools/mkpatch.py apply "original.cso" Antiphona_EN_v1.5.xdelta Antiphona_EN.iso
+    python tools/mkpatch.py apply "original.cso" Antiphona_EN_v1.5.xdelta Antiphona_EN.cso
+    python tools/mkpatch.py apply "original.iso" Antiphona_EN_v1.5.xdelta Antiphona_EN.cso
 
 The compressed original must hold the same dump as above (the MD5 is of the uncompressed ISO). Output ending in
 `.cso` is a standard CSO v1 file that PPSSPP and PSP custom firmware load. `tools/cso.py` converts on its own:
 `python tools/cso.py decompress IN.cso OUT.iso` / `python tools/cso.py compress IN.iso OUT.cso`.
 Both tools need only Python 3 (no extra packages); `mkpatch.py` and `cso.py` must sit in the same folder.
 
-Tested in PPSSPP 1.19.2. Real hardware has not been tested.
+Tested in PPSSPP 1.19.2 and 2.0. Real hardware has not been tested.
 
 ## Special thanks
 - **HippyJ3** for playtesting and the detailed, screenshot-annotated bug reports behind v1.4.
@@ -80,7 +89,7 @@ See `NOTES.md` for the formats and the full pipeline. In short: extract the ISO 
 `tools/odi_extract.py` into `raw/`, decompress to `dec/`, then run `sh build_all.sh` (`sh build_all.sh video`
 re-renders the musical movies). Translations live in `tl/` (`tm_*.json` map a hash of each Japanese line, see `tools/jkey.py`, to English;
 later files override earlier ones: `tm_znat.json` = natural-English pass, `tm_zreview.json` = review fixes,
-`tm_zzfit.json` = lines shortened to fit). The Japanese text comes from your own dump (`tools/dump_script.py`). The version number is in
+`tm_zzfit.json` = lines shortened to fit, `tm_zzzaudit.json` = v1.5 audit fixes). The Japanese text comes from your own dump (`tools/dump_script.py`). The version number is in
 `tools/version.py`. `tools/mkpatch.py make` creates the patch.
 
 This repository contains no game data; you need your own copy of the game.
