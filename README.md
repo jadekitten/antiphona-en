@@ -1,4 +1,4 @@
-# Songstress of Antiphona ~The Angel's Score Op.A~ — English translation (v1.6)
+# Songstress of Antiphona ~The Angel's Score Op.A~ — English translation (v1.7)
 
 Fan translation of **Antiphona no Seikahime ~Tenshi no Gakufu Op.A~** (アンティフォナの聖歌姫 ～天使の楽譜 Op.A～),
 Nippon Ichi Software / O-TWO, PSP, 2009 (ULJS00229, disc version 1.01).
@@ -15,7 +15,13 @@ Nippon Ichi Software / O-TWO, PSP, 2009 (ULJS00229, disc version 1.01).
   names, romanized staff names, song titles, companies).
 - EBOOT strings: chapter and place names shown on the save/load screen.
 - System files: save-data banners, icon (ICON0), animated icon (ICON1), and the game title shown in PPSSPP / the XMB.
-- A version number in the lower right of the title screen and in the title (`English v1.6`).
+- A version number in the lower right of the title screen and in the title (`English v1.7`).
+
+### Changes in v1.7
+- "Doll" is now "puppet", matching the official Rhapsody localizations: story, menus, Observation Notes, the monster
+  type, the special puppets Lento summons, the credits, the first chapter title and its save-screen name. Actual toys
+  and appliances (Laundry Doll Drumbeat, Limited Father Doll) are still dolls.
+- The special puppet Tuttius had two spellings (menus said "Tsutias"); it now matches the credits.
 
 ### Changes in v1.6
 More fixes from HippyJ3's playtesting on RetroGameTalk:
@@ -60,7 +66,7 @@ Fixes from player feedback on RetroGameTalk (thanks, HippyJ3):
 Staff names are romanized from kanji; a few readings could not be confirmed and may be off.
 
 ## Applying the patch
-Download `Antiphona_EN_v1.6.xdelta` from the Releases page. You need this exact original dump:
+Download `Antiphona_EN_v1.7.xdelta` from the Releases page. You need this exact original dump:
 
 | | |
 |---|---|
@@ -70,21 +76,21 @@ Download `Antiphona_EN_v1.6.xdelta` from the Releases page. You need this exact 
 
 Then apply it with any xdelta (VCDIFF) patcher, e.g. Delta Patcher, or:
 
-    xdelta3 -d -s "original.iso" Antiphona_EN_v1.6.xdelta Antiphona_EN.iso
+    xdelta3 -d -s "original.iso" Antiphona_EN_v1.7.xdelta Antiphona_EN.iso
 
 or with the bundled pure-Python applier (no dependencies):
 
-    python tools/mkpatch.py apply "original.iso" Antiphona_EN_v1.6.xdelta Antiphona_EN.iso
+    python tools/mkpatch.py apply "original.iso" Antiphona_EN_v1.7.xdelta Antiphona_EN.iso
 
-Result: 789,370,880 bytes, MD5 `9048d3874458f52cbb586228acf77057`.
+Result: 789,370,880 bytes, MD5 `3ae3825d5d2178ba44ed8cf216b5d1a7`.
 
 ### Compressed images (CSO / ZSO)
 xdelta patchers need the plain ISO, but the bundled applier also reads a compressed original (`.cso` or `.zso`,
 as made by maxcso, UMDGen, CisoPlus and similar) and can write the result as CSO:
 
-    python tools/mkpatch.py apply "original.cso" Antiphona_EN_v1.6.xdelta Antiphona_EN.iso
-    python tools/mkpatch.py apply "original.cso" Antiphona_EN_v1.6.xdelta Antiphona_EN.cso
-    python tools/mkpatch.py apply "original.iso" Antiphona_EN_v1.6.xdelta Antiphona_EN.cso
+    python tools/mkpatch.py apply "original.cso" Antiphona_EN_v1.7.xdelta Antiphona_EN.iso
+    python tools/mkpatch.py apply "original.cso" Antiphona_EN_v1.7.xdelta Antiphona_EN.cso
+    python tools/mkpatch.py apply "original.iso" Antiphona_EN_v1.7.xdelta Antiphona_EN.cso
 
 The compressed original must hold the same dump as above (the MD5 is of the uncompressed ISO). Output ending in
 `.cso` is a standard CSO v1 file that PPSSPP and PSP custom firmware load. `tools/cso.py` converts on its own:
@@ -101,7 +107,7 @@ See `NOTES.md` for the formats and the full pipeline. In short: extract the ISO 
 `tools/odi_extract.py` into `raw/`, decompress to `dec/`, then run `sh build_all.sh` (`sh build_all.sh video`
 re-renders the musical movies). Translations live in `tl/` (`tm_*.json` map a hash of each Japanese line, see `tools/jkey.py`, to English;
 later files override earlier ones: `tm_znat.json` = natural-English pass, `tm_zreview.json` = review fixes,
-`tm_zzfit.json` = lines shortened to fit, `tm_zzzaudit.json` = v1.5 audit fixes, `tm_zzzv16.json` = v1.6 fixes). The Japanese text comes from your own dump (`tools/dump_script.py`). The version number is in
+`tm_zzfit.json` = lines shortened to fit, `tm_zzzaudit.json` = v1.5 audit fixes, `tm_zzzv16.json` = v1.6 fixes, `tm_zzzv17.json` = v1.7 puppet terminology). The Japanese text comes from your own dump (`tools/dump_script.py`). The version number is in
 `tools/version.py`. `tools/mkpatch.py make` creates the patch.
 
 This repository contains no game data; you need your own copy of the game.

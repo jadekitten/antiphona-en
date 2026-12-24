@@ -9,7 +9,7 @@ from PIL import Image,ImageDraw,ImageFont,ImageFilter
 ROOT='H:/work/antiphona_tl'; OOCH=ROOT+'/tools/c/ooch.exe'
 FONT='C:/Windows/Fonts/arialbd.ttf'
 CARDS={
-'d0012':('Movement 1','The Doll in Search of a Heart|and the First Bell'),
+'d0012':('Movement 1','The Puppet in Search of a Heart|and the First Bell'),
 'd0216':('Movement 2','A Brave Departure|and a Fateful Reunion'),
 'd0301':('Movement 3',"A Witch's Romance|Isn't Built in a Century"),
 'd0402':('Movement 4',"Let's Meet in a Dream|of Hope and Reunion"),

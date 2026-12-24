@@ -30,6 +30,7 @@ Status names as used in the script: Timid, Dizzy, Haze, Poison, Tremble, Shiver;
 Miabel: cheerful, polite-casual. Campanella: big-sister, teasing. Eringyaa: ends sentences with "-gyaa!".
 Keep 「」 as plain text (no quotes needed in boxes). …… → "..." ; ！？ → ?! ; ♪ ♡ kept.
 カヘル Kahel (frog monster species)
-## Series terms follow the official NIS America / Atlus Rhapsody (Marl Kingdom) localization; 人形 in Cornet-legend context = puppet.
+## Series terms follow the official NIS America / Atlus Rhapsody (Marl Kingdom) localization; 人形 = puppet (singer puppets, party puppets, the monster type, Puppet Guide). Special Dolls (特別人形) = Special
+Puppets, living characters. "Doll" stays only for toys and appliances (Laundry Doll Drumbeat, Limited Father Doll...).
 
 Item names: the menu item list in system.p is canonical; quest-board text and Guild rewards must use the same names.
